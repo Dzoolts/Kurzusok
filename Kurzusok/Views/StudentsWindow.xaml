@@ -1,0 +1,33 @@
+﻿<Window x:Class="Kurzusok.StudentsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Hallgatók" Height="480" Width="620" WindowStartupLocation="CenterOwner">
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="4" Grid.Row="0">
+            <TextBlock Text="Név:" VerticalAlignment="Center" Width="40"/>
+            <TextBox x:Name="tbStudentName" Width="180" Margin="6,0"/>
+            <TextBlock Text="Email:" VerticalAlignment="Center" Width="45" Margin="8,0,0,0"/>
+            <TextBox x:Name="tbStudentEmail" Width="160" Margin="6,0"/>
+            <TextBlock Text="Születési:" VerticalAlignment="Center" Width="65" Margin="8,0,0,0"/>
+            <DatePicker x:Name="dpStudentDOB" Width="130"/>
+            <Button Content="Új" Width="60" Margin="8,0" Click="AddStudent_Click"/>
+            <Button Content="Módosít" Width="70" Margin="6,0" Click="UpdateStudent_Click"/>
+            <Button Content="Töröl" Width="60" Margin="6,0" Click="DeleteStudent_Click"/>
+        </StackPanel>
+
+        <DataGrid x:Name="dgStudents" Grid.Row="1" AutoGenerateColumns="False" Margin="4" IsReadOnly="True"
+                  SelectionMode="Single" SelectionChanged="Students_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Id" Binding="{Binding Id}" Width="60"/>
+                <DataGridTextColumn Header="Név" Binding="{Binding Nev}" Width="*"/>
+                <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="*"/>
+                <DataGridTextColumn Header="Születési" Binding="{Binding SzuletesiDatum}" Width="140"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>
