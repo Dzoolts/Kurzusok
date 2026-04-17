@@ -1,11 +1,26 @@
 ﻿<Window x:Class="Kurzusok.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Kurzusok - Launcher" Height="300" Width="320" WindowStartupLocation="CenterScreen">
-    <StackPanel Margin="16" VerticalAlignment="Center" HorizontalAlignment="Center" Width="260">
-        <TextBlock Text="Válassz menüpontot" FontWeight="Bold" Margin="0,0,0,12" HorizontalAlignment="Center"/>
-        <Button Content="Hallgatók" Height="40" Margin="0,6" Click="OpenStudents_Click"/>
-        <Button Content="Kurzusok" Height="40" Margin="0,6" Click="OpenCourses_Click"/>
-        <Button Content="Jelentkezések" Height="40" Margin="0,6" Click="OpenEnrollments_Click"/>
-    </StackPanel>
+        Title="Kurzusok" Height="400" Width="340"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <Grid>
+        <!-- Header bar -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="📚 Kurzusok" Style="{StaticResource SectionHeader}" FontSize="22" HorizontalAlignment="Center"/>
+                <TextBlock Text="Kezelőfelület" Foreground="#BDC3C7" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="1" Margin="28,24" VerticalAlignment="Center">
+            <Button Content="👤  Hallgatók" Height="46" Margin="0,0,0,12" Click="OpenStudents_Click"/>
+            <Button Content="📖  Kurzusok" Height="46" Margin="0,0,0,12" Click="OpenCourses_Click"/>
+            <Button Content="📝  Jelentkezések" Height="46" Click="OpenEnrollments_Click"/>
+        </StackPanel>
+    </Grid>
 </Window>

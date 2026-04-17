@@ -1,42 +1,77 @@
 ﻿<Window x:Class="Kurzusok.CoursesWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Kurzusok" Height="480" Width="720" WindowStartupLocation="CenterOwner">
-    <Grid Margin="8">
+        Title="Kurzusok" Height="600" Width="700"
+        WindowStartupLocation="CenterOwner">
+    <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="60"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <StackPanel Orientation="Horizontal" Margin="4" Grid.Row="0">
-            <TextBlock Text="Cím:" VerticalAlignment="Center" Width="40"/>
-            <TextBox x:Name="tbCourseTitle" Width="260" Margin="6,0"/>
-            <TextBlock Text="Ár:" VerticalAlignment="Center" Width="30" Margin="8,0,0,0"/>
-            <TextBox x:Name="tbCoursePrice" Width="80" Margin="6,0"/>
-            <Button Content="Új" Width="60" Margin="8,0" Click="AddCourse_Click"/>
-            <Button Content="Módosít" Width="70" Margin="6,0" Click="UpdateCourse_Click"/>
-            <Button Content="Töröl" Width="60" Margin="6,0" Click="DeleteCourse_Click"/>
-        </StackPanel>
+        <!-- Header -->
+        <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}" Padding="16,0">
+            <TextBlock Text="📖 Kurzusok kezelése" Style="{StaticResource SectionHeader}" VerticalAlignment="Center"/>
+        </Border>
 
-        <Grid Grid.Row="1" Margin="4">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="120"/>
-            </Grid.RowDefinitions>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="16">
 
-            <DataGrid x:Name="dgCourses" Grid.Row="0" AutoGenerateColumns="False" Margin="0,0,0,6" IsReadOnly="True"
-                      SelectionMode="Single" SelectionChanged="Courses_SelectionChanged">
-                <DataGrid.Columns>
-                    <DataGridTextColumn Header="Id" Binding="{Binding Id}" Width="60"/>
-                    <DataGridTextColumn Header="Cím" Binding="{Binding Cim}" Width="*"/>
-                    <DataGridTextColumn Header="Ár" Binding="{Binding Ar}" Width="100"/>
-                </DataGrid.Columns>
-            </DataGrid>
+                <!-- Input card -->
+                <Border Style="{StaticResource Card}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="120"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="12"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="12"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
 
-            <StackPanel Grid.Row="1" Orientation="Vertical">
-                <TextBlock Text="Leírás:" FontWeight="Bold" Margin="2"/>
-                <TextBox x:Name="tbCourseDescription" Height="80" TextWrapping="Wrap" AcceptsReturn="True"/>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Cím:" Style="{StaticResource FieldLabel}"/>
+                        <TextBox   Grid.Row="0" Grid.Column="1" x:Name="tbCourseTitle" Margin="0,0,16,0"/>
+
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="Ár (Ft):" Style="{StaticResource FieldLabel}"/>
+                        <TextBox   Grid.Row="0" Grid.Column="3" x:Name="tbCoursePrice"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Leírás:" Style="{StaticResource FieldLabel}" VerticalAlignment="Top" Margin="0,4,6,0"/>
+                        <TextBox   Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3"
+                                   x:Name="tbCourseDescription" Height="60" TextWrapping="Wrap" AcceptsReturn="True"/>
+
+                        <!-- Buttons -->
+                        <StackPanel Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="4"
+                                    Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="✚  Új kurzus" Style="{StaticResource SuccessButton}"
+                                    Width="120" Margin="0,0,8,0" Click="AddCourse_Click"/>
+                            <Button Content="✎  Módosít" Width="110" Margin="0,0,8,0"
+                                    Click="UpdateCourse_Click"/>
+                            <Button Content="✖  Töröl" Style="{StaticResource DangerButton}"
+                                    Width="100" Click="DeleteCourse_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Table card -->
+                <Border Style="{StaticResource Card}">
+                    <DataGrid x:Name="dgCourses" AutoGenerateColumns="False" Height="320"
+                              IsReadOnly="True" SelectionMode="Single"
+                              SelectionChanged="Courses_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Id"    Binding="{Binding Id}"    Width="60"/>
+                            <DataGridTextColumn Header="Cím"   Binding="{Binding Cim}"   Width="*"/>
+                            <DataGridTextColumn Header="Leírás" Binding="{Binding Leiras}" Width="2*"/>
+                            <DataGridTextColumn Header="Ár"    Binding="{Binding Ar}"    Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+
             </StackPanel>
-        </Grid>
+        </ScrollViewer>
     </Grid>
 </Window>
